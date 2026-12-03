@@ -9,7 +9,7 @@ Official VILKAS firmware images. How to flash them: [docs/flashing.md](../docs/f
 | VILKAS-RX from **[Lithuanian Bots](https://lithuanianbots.com/)** | **5.41** | [`RX_v5.41_LB/`](RX_v5.41_LB/) | Rev B ✅ · Rev C ✅ · Rev D ✅ (no hardware yet) |
 | VILKAS-TX | **5.46** | [`TX_v5.46/`](TX_v5.46/) | Rev B ✅ · Rev C ✅ |
 
-Update the remote and the robots together to get every 5.x feature. Mixed versions still work (see below). TX 5.46 is a remote-only release (Sim Mode, new Diagnostic screen); RX 5.41 is a robot-only release (correct battery voltage, ELRS remote).
+Update the remote and the robots together to get every 5.x feature. Mixed versions still work (see below). TX 5.46 is a remote-only release (Sim Mode, new Diagnostic screen); RX 5.41 is a robot-only release (correct battery voltage).
 
 Easiest way to flash over USB: the [VILKAS firmware updater](https://dariusv21.github.io/vilkas/flasher.html) in Chrome or Edge. It picks the right file and keeps your settings.
 
@@ -39,7 +39,6 @@ All 4.x and 5.x remotes and robots work together (protocol major 4). Features th
 |---|---|---|---|
 | 5.46 | 5.41 | ✅ | **Recommended** |
 | 5.36 – 5.46 | 5.36 – 5.41 | ✅ | All combinations work; RX < 5.41 reads the battery ~9 % low |
-| — (ELRS remote) | ≥ 5.40 | ✅ | Through an ELRS receiver; the robot is then ELRS-only ([ELRS remote](../docs/user-guide.md#elrs-remote-expresslrs)) |
 | 5.x | 4.x | ✅ | New robot settings show `N/A`. Update the robot over Wi-Fi. |
 | 4.x | 5.x | ✅ | New settings aren't in the old remote's menu. Update the remote. |
 | ≤ 4.21 | ≥ 4.32 | ✅ | `RX AP-Mode` shows the old network name / address; use `VILKAS-…` and 4.3.2.1 |
@@ -67,7 +66,7 @@ All 4.x and 5.x remotes and robots work together (protocol major 4). Features th
 
 | Release | Date | Highlights |
 |---|---|---|
-| RX 5.41 | 2026-12-03 | Correct battery voltage (was ~9 % low), ELRS remote via an ELRS receiver (CRSF) |
+| RX 5.41 | 2026-12-03 | Correct battery voltage (was ~9 % low) |
 | TX 5.46 | 2026-11-23 | Sim Mode (the remote as a Bluetooth gamepad for PC simulators), new Diagnostic screen, larger app partition |
 | RX 5.36 / TX 5.36 | 2026-11-06 | 100 Hz control, 20 kHz quiet drive, new menu and home screen, match timer, fast reset recovery, low-voltage limit, ESC calibration, Wi-Fi PIN, phone welcome page, TX Rev C |
 | RX 4.32 / TX 4.22 | 2026-10-23 | Wi-Fi network `VILKAS-<name>`, address 4.3.2.1 |

@@ -8,7 +8,6 @@ For **TX 5.46 / RX 5.41**. Older firmware may not have every item; settings a ro
 - [Using the remote](#using-the-remote)
 - [Menu reference](#menu-reference)
 - [Sim Mode: the remote as a PC gamepad](#sim-mode-the-remote-as-a-pc-gamepad)
-- [ELRS remote (ExpressLRS)](#elrs-remote-expresslrs)
 - [Where settings are stored](#where-settings-are-stored)
 - [Failsafe and safety](#failsafe-and-safety)
 - [Tournament use: sharing remotes](#tournament-use-sharing-remotes)
@@ -230,53 +229,6 @@ From **TX 5.46** the remote can work as a standard Bluetooth (BLE) gamepad, so y
 
 ---
 
-## ELRS remote (ExpressLRS)
-
-From **RX 5.40** a VILKAS-RX can be driven by any ExpressLRS remote (RadioMaster, Jumper, BetaFPV …) through a small ELRS receiver wired to the board. The robot keeps its own settings, so it drives the same as with a VILKAS remote.
-
-> This makes the robot **ELRS-only**. While the option is on, a VILKAS remote can't drive or bind it. Phone driving still works in Wi-Fi mode.
-
-**Wiring**
-
-| ELRS receiver | VILKAS-RX |
-|---|---|
-| TX (CRSF out) | **ESP_RX** pad (GPIO20) |
-| RX (CRSF in) | **ESP_TX** pad (GPIO21) |
-| GND | GND |
-| 5V | 5 V from your weapon ESC's BEC or a small 5 V regulator. The RX board has no 5 V output; **never** wire the receiver to the battery (BAT) pad. |
-
-Disconnect the receiver before flashing the robot through the programming pads (same pins).
-
-**Receiver settings** (ELRS Lua script or the receiver's Wi-Fi page): protocol **CRSF**, baud rate **420000**, failsafe **No Pulses**. Bind the receiver to your remote as usual for ELRS.
-
-**Switch it on**
-
-1. Put the robot in Wi-Fi mode (BIND 5 s at power-up, or `ROBOT > AP-Mode`) and open *Advanced settings* (http://4.3.2.1/update).
-2. Tick **ELRS receiver** and confirm. *Always start in Wi-Fi phone mode* is switched off, because an ELRS robot has to start in normal mode.
-3. With the ELRS remote on, the card shows `ELRS remote connected` with link quality and signal. `Waiting for the ELRS remote` means: check the wiring and the binding phrase.
-4. Tap **Restart**. The robot starts in normal mode and drives from the ELRS remote.
-
-To go back to a VILKAS remote, untick **ELRS receiver** in *Advanced settings* and restart. The setting survives power cycles, firmware updates and BIND.
-
-**Channels** (AETR order, as on EdgeTX)
-
-| Channel | Function |
-|---|---|
-| CH1 (aileron) | Turn |
-| CH2 (elevator) | Drive forward / back |
-| CH3 (throttle) | Weapon: the channel `ROBOT > Weapon > Out:` selects (W or Q) |
-| CH5 (AUX1) | Weapon arm switch |
-| CH6 (AUX2) | The other weapon channel (Rev D only). Q: centre = stop. W ESC: lower half = stop. |
-
-**Safety**
-
-- Drive and weapon are fed only while the ELRS link is up. When it drops, the robot's own failsafe stops them (`ROBOT > Failsafe`, weapon 350 ms later).
-- The weapon arms only after the **arm switch has been seen OFF** since the link came up, and the weapon input is at rest. Switching on the remote with the arm switch already up never arms the weapon.
-- Speed, Turn, Expo, Trim, motor directions, weapon limits and ramps, and the low-voltage limit all apply as usual.
-- The robot sends its battery voltage to the ELRS remote as telemetry.
-
----
-
 ## Where settings are stored
 
 | In the **robot (RX)** | In the **remote (TX)** |
@@ -377,9 +329,6 @@ The system is designed for events where a few remotes are shared across many rob
 | Weapon won't arm (bar frame keeps blinking) | Return the knob to 0 % / the centre. If it still won't arm, run `REMOTE > Cal Knob`. |
 | Low link quality, high latency | `RADIO > Ch Scan`, then move to the quietest channel with `RADIO > Channel` |
 | Robot battery reading is off | `ROBOT > Battery`: set type and cells, then `Volt Cal` against a multimeter. RX before 5.41 reads about 9 % low: update the robot. |
-| ELRS: `Waiting for the ELRS remote` | Check TX → ESP_RX and RX → ESP_TX (crossed), 5 V and GND, receiver protocol CRSF at 420000 baud, and that the receiver is bound to your remote |
-| ELRS: weapon won't arm | Flip the arm switch (CH5) off and on again, and bring the weapon stick to rest |
-| VILKAS remote can't find or bind the robot | It may be in ELRS mode. Untick **ELRS receiver** in *Advanced settings* (Wi-Fi mode). |
 | `VILKAS-…` network doesn't appear | Hold BIND for the full 5 s until the LED lights, or use `ROBOT > AP-Mode`. US phones can't see channel 13. |
 | Wi-Fi update refuses the file | Use the `_ota_` file for your board revision. A different prefix needs *Allow maker tag change*. |
 | Remote shows `SIM MODE` and doesn't drive the robot | It's in Sim Mode (Bluetooth gamepad). Hold BIND 3 s, or hold BIND while switching it on. |

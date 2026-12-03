@@ -86,7 +86,6 @@ Open it from ⚙ → **Advanced settings** (hold 2 s), or go to **http://4.3.2.1
 
 - robot info: name, manufacturer prefix, board revision, firmware version
 - **Always start in Wi-Fi phone mode** on/off
-- **ELRS receiver** (RX ≥ 5.40): make the robot ELRS-only, driven by an ExpressLRS remote through an ELRS receiver. Shows the live link status. Turning it on switches *Always start in Wi-Fi phone mode* off. See [ELRS remote](user-guide.md#elrs-remote-expresslrs).
 - **Firmware update**: upload an `_ota_` file (see [flashing.md](flashing.md)). *Allow maker tag change* is needed only to install a file with a different prefix.
 - **Restart** (leave Wi-Fi mode) and **Back to drive**
 

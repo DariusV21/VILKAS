@@ -25,7 +25,7 @@ A combined receiver, dual brushed motor driver and weapon output board for antwe
 | Telemetry | Battery voltage, link quality, firmware/board info |
 | Indicators | Status LED (red), power LED (yellow) |
 | Controls | BIND button |
-| Control sources | VILKAS-TX remote (ESP-NOW), a **phone** in Wi-Fi mode (network `VILKAS-<name>`, http://4.3.2.1, RX ≥ 4.30; see [phone-control.md](../phone-control.md)), or an **ELRS remote** through an ELRS receiver on the ESP_RX / ESP_TX pads (CRSF, RX ≥ 5.40; see [ELRS remote](../user-guide.md#elrs-remote-expresslrs)) |
+| Control sources | VILKAS-TX remote (ESP-NOW), or a **phone** in Wi-Fi mode (network `VILKAS-<name>`, http://4.3.2.1, RX ≥ 4.30; see [phone-control.md](../phone-control.md)) |
 | Firmware update | USB via the programming board, or over Wi-Fi from a browser |
 | Protection | Configurable failsafe, weapon arming, watchdog with ~0.2 s recovery, brown-out detection, low-voltage power limit, reverse ramp |
 | Mechanical model | [`mechanical/VILKAS-RX/`](../../mechanical/VILKAS-RX/) |
@@ -63,19 +63,6 @@ A combined receiver, dual brushed motor driver and weapon output board for antwe
 | 9 | BOOT | BOOT | BOOT | Strapping pin. LOW at reset = ROM download mode |
 | 10 | WEAPON W | WEAPON W | WEAPON W | ESC / SERVO signal |
 | 18 / 19 | USB D− / D+ | USB D− / D+ | USB D− / D+ | Native USB of the ESP32-C3. Programming pads: TBD |
-| 20 | ESP_RX | ESP_RX | ESP_RX | UART0 RX pad. From RX 5.40: CRSF input from an ELRS receiver (its TX) |
-| 21 | ESP_TX | ESP_TX | ESP_TX | UART0 TX pad. From RX 5.40: telemetry to the ELRS receiver (its RX) |
-
-**ELRS receiver wiring** (RX ≥ 5.40, turned on in *Advanced settings*)
-
-| ELRS receiver | VILKAS-RX |
-|---|---|
-| TX (CRSF out) | **ESP_RX** pad (GPIO20) |
-| RX (CRSF in) | **ESP_TX** pad (GPIO21) |
-| GND | GND |
-| 5V | 5 V from your weapon ESC's BEC or a small 5 V regulator. The RX board has no 5 V output; **never** wire the receiver to the battery (BAT) pad. |
-
-Receiver: CRSF, 420000 baud, failsafe *No Pulses*. Disconnect it before flashing through the programming pads.
 
 **Notes for custom firmware**
 

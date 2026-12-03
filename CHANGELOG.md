@@ -4,16 +4,10 @@ User-facing changes in official VILKAS firmware. Protocol changes are marked **[
 
 ## RX 5.41 — 2026-12-03
 
-Robot only. Works with every 4.x / 5.x remote; no remote update needed. Protocol unchanged (v4.3). Includes RX 5.40, which wasn't released on its own.
+Robot only. Works with every 4.x / 5.x remote; no remote update needed. Protocol unchanged (v4.3).
 
-- **Correct battery voltage.** The robot's voltage divider is 100 k / 10 k (factor 11) on every board revision, but the firmware used 10, so since 5.00 the robot read about **9 % low** (a full 2S at 7.94 V showed 7.22 V). Now fixed. This also corrects the battery %, low-battery alerts, the `Cut-off` low-voltage limit (it tripped too early) and the ELRS battery telemetry.
+- **Correct battery voltage.** The robot's voltage divider is 100 k / 10 k (factor 11) on every board revision, but the firmware used 10, so since 5.00 the robot read about **9 % low** (a full 2S at 7.94 V showed 7.22 V). Now fixed. This also corrects the battery %, low-battery alerts and the `Cut-off` low-voltage limit, which tripped too early.
   - If you calibrated `ROBOT > Battery > Volt Cal`, your value is converted automatically, so the reading stays right. An uncalibrated robot (1.00) now reads correctly without doing anything.
-- **ELRS remote (RX 5.40).** A VILKAS-RX can be driven by any ExpressLRS remote through an ELRS receiver wired to the ESP_RX / ESP_TX pads (CRSF, 420000 baud). Turn it on in *Advanced settings* → **ELRS receiver**. The robot then becomes ELRS-only: the VILKAS remote can't drive or bind it until you switch the option off again.
-  - Channels (AETR): CH1 = turn, CH2 = drive, CH3 = weapon (the channel `Weapon > Out:` selects), CH5 = weapon arm switch, CH6 = the other weapon channel (Rev D).
-  - Same driving feel and protections as with the remote: speed, turn, expo, trim, motor directions, weapon limits and ramps, low-voltage limit. Drive and weapon stop when the ELRS link drops (`ROBOT > Failsafe`).
-  - The weapon arms only after the arm switch has been seen OFF since the link came up, and the weapon input is at rest.
-  - The robot's battery voltage is sent back to the ELRS remote as telemetry.
-  - *Advanced settings* shows the link status live (`ELRS remote connected` with LQ and dBm).
 
 ## TX 5.46 — 2026-11-23
 
