@@ -8,7 +8,7 @@ A combined receiver, dual brushed motor driver and weapon output board for antwe
 
 | Rev | Hardware | Firmware | Notes |
 |---|---|---|---|
-| B | A few units in the field | ✅ `RX_RevB_…` (again from 5.36) | First released revision |
+| B | A few units in the field | ✅ `RX_RevB_…` (again from 5.36, current 5.41) | First released revision |
 | C | **Current, shipping** | ✅ `RX_RevC_…` | 2 drive motors + weapon signal (ESC / SERVO) |
 | D | ⏳ **Not built yet**: "triple DC motor" board | ✅ **Ready** (`RX_RevD_…`) | Rev C + a third DRV8231 for a DC weapon (channel Q) |
 
@@ -25,7 +25,7 @@ A combined receiver, dual brushed motor driver and weapon output board for antwe
 | Telemetry | Battery voltage, link quality, firmware/board info |
 | Indicators | Status LED (red), power LED (yellow) |
 | Controls | BIND button |
-| Control sources | VILKAS-TX remote (ESP-NOW), or a **phone** in Wi-Fi mode (network `VILKAS-<name>`, http://4.3.2.1, RX ≥ 4.30; see [phone-control.md](../phone-control.md)) |
+| Control sources | VILKAS-TX remote (ESP-NOW), a **phone** in Wi-Fi mode (network `VILKAS-<name>`, http://4.3.2.1, RX ≥ 4.30; see [phone-control.md](../phone-control.md)), or an **ELRS remote** through an ELRS receiver on the ESP_RX / ESP_TX pads (CRSF, RX ≥ 5.40; see [ELRS remote](../user-guide.md#elrs-remote-expresslrs)) |
 | Firmware update | USB via the programming board, or over Wi-Fi from a browser |
 | Protection | Configurable failsafe, weapon arming, watchdog with ~0.2 s recovery, brown-out detection, low-voltage power limit, reverse ramp |
 | Mechanical model | [`mechanical/VILKAS-RX/`](../../mechanical/VILKAS-RX/) |
@@ -42,7 +42,7 @@ A combined receiver, dual brushed motor driver and weapon output board for antwe
 | Drive PWM | 20 kHz, 10-bit, slow decay (RX ≥ 5.10) | 5 kHz / 8-bit, fast decay before 5.10 |
 | Weapon signal W | 3.3 V logic. ESC 50 / 100 / 200 / 400 Hz, 1000–2000 µs (stop = 1000 µs). SERVO 50 Hz, 1000–2000 µs (stop = 1500 µs, no pulses when disarmed). | Rate: `ROBOT > Weapon > W Rate` |
 | ESC BEC / 5 V output | TBD | Whether the weapon connector provides power |
-| Battery sense | GPIO0, divider ratio ≈ 1:10 (max ~33 V) | Factory-calibrated ADC, fine-tuned from the remote (`Volt Cal`) |
+| Battery sense | GPIO0, divider 100 k / 10 k (factor 11) | Factory-calibrated ADC, fine-tuned from the remote (`Volt Cal`). Firmware before RX 5.41 used factor 10 and read ~9 % low. |
 | Fuse | 0805 fuse F1 (0.75 A hold / 1.5 A trip) | TBD: which rail it protects |
 | Failsafe | Drive stops after 250 / 500 / 1000 ms (default 500), weapons 350 ms later | Same with a phone. See protocol §5.3. |
 | Watchdog | Control loop reset after 1 s hang | Back on the radio in ~0.2 s, outputs stopped |
@@ -51,7 +51,7 @@ A combined receiver, dual brushed motor driver and weapon output board for antwe
 
 | GPIO | Rev B | Rev C | Rev D *(planned)* | Notes |
 |---|---|---|---|---|
-| 0 | BATT_SENSE | BATT_SENSE | BATT_SENSE | Analog, ≈ 1:10 divider |
+| 0 | BATT_SENSE | BATT_SENSE | BATT_SENSE | Analog, 100 k / 10 k divider (×11) |
 | 1 | BIND | BIND | BIND | 10 k pull-up to 3V3, button to GND (active LOW) |
 | 2 | — | — | **Q_FWD** (DRV8231 IN1) | Strapping pin, 10 k pull-up kept |
 | 3 | R_MOTOR_FWD | R_MOTOR_FWD | R_MOTOR_FWD | PWM |
@@ -63,6 +63,19 @@ A combined receiver, dual brushed motor driver and weapon output board for antwe
 | 9 | BOOT | BOOT | BOOT | Strapping pin. LOW at reset = ROM download mode |
 | 10 | WEAPON W | WEAPON W | WEAPON W | ESC / SERVO signal |
 | 18 / 19 | USB D− / D+ | USB D− / D+ | USB D− / D+ | Native USB of the ESP32-C3. Programming pads: TBD |
+| 20 | ESP_RX | ESP_RX | ESP_RX | UART0 RX pad. From RX 5.40: CRSF input from an ELRS receiver (its TX) |
+| 21 | ESP_TX | ESP_TX | ESP_TX | UART0 TX pad. From RX 5.40: telemetry to the ELRS receiver (its RX) |
+
+**ELRS receiver wiring** (RX ≥ 5.40, turned on in *Advanced settings*)
+
+| ELRS receiver | VILKAS-RX |
+|---|---|
+| TX (CRSF out) | **ESP_RX** pad (GPIO20) |
+| RX (CRSF in) | **ESP_TX** pad (GPIO21) |
+| GND | GND |
+| 5V | 5 V from your weapon ESC's BEC or a small 5 V regulator. The RX board has no 5 V output; **never** wire the receiver to the battery (BAT) pad. |
+
+Receiver: CRSF, 420000 baud, failsafe *No Pulses*. Disconnect it before flashing through the programming pads.
 
 **Notes for custom firmware**
 
@@ -84,7 +97,7 @@ All LED patterns are listed in the [user guide](../user-guide.md#rx-led).
 
 | Rev | Status | Changes |
 |---|---|---|
-| B | Few units in the field | First released revision. Supported by RX 5.36. |
+| B | Few units in the field | First released revision. Supported again from RX 5.36. |
 | C | **Current** | GPIO6 ↔ GPIO7 swapped (STATUS_LED / R_MOTOR_REV) to stop motor twitch at boot |
 | D | **No hardware yet. Firmware ready.** | Rev C + third DRV8231 (channel Q, DC weapon) on GPIO2 / GPIO8. W and Q usable together. Needs RX ≥ 4.10 (W+Q together: ≥ 4.30). Board size and pin assignment may still change before release. |
 

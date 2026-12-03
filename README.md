@@ -23,6 +23,8 @@ It works like a Malenki Nano + FlySky FS-i6X combination, but it's cheaper. 100 
 
 **No remote? Use a phone.** From RX firmware 4.30, any VILKAS-RX can be driven from a phone browser over the robot's own Wi-Fi, with no app. See [phone control](docs/phone-control.md).
 
+**Use an ELRS remote.** From RX firmware 5.40, a VILKAS-RX can be driven by any ExpressLRS remote through a small ELRS receiver wired to the board (CRSF). See [ELRS remote](docs/user-guide.md#elrs-remote-expresslrs).
+
 **Practise on a PC.** From TX firmware 5.46, `SYSTEM > Sim Mode` turns the VILKAS-TX into a standard Bluetooth gamepad for robot simulators and games: stick, weapon knob and buttons, no drivers. See [Sim Mode](docs/user-guide.md#sim-mode-the-remote-as-a-pc-gamepad).
 
 ## Where to get it
@@ -43,9 +45,9 @@ It works like a Malenki Nano + FlySky FS-i6X combination, but it's cheaper. 100 
 
 | | Hardware | Firmware |
 |---|---|---|
-| VILKAS-RX Rev B | In the field | ✅ RX 5.36 |
-| VILKAS-RX Rev C | ✅ Shipping | ✅ RX 5.36 |
-| VILKAS-RX Rev D (triple DC motor) | ⏳ Not built yet | ✅ Ready (RX 5.36) |
+| VILKAS-RX Rev B | In the field | ✅ RX 5.41 |
+| VILKAS-RX Rev C | ✅ Shipping | ✅ RX 5.41 |
+| VILKAS-RX Rev D (triple DC motor) | ⏳ Not built yet | ✅ Ready (RX 5.41) |
 | VILKAS-TX Rev B | In the field | ✅ TX 5.46 |
 | VILKAS-TX Rev C | ✅ Released | ✅ TX 5.46 |
 

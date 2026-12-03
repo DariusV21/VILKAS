@@ -12,6 +12,7 @@
 
   Phone (browser)  ── Wi-Fi AP + WebSocket ──▶  VILKAS-RX in Wi-Fi mode (RX ≥ 4.30)
   VILKAS-TX in Sim Mode ── Bluetooth LE gamepad ──▶  PC game / simulator (TX ≥ 5.46)
+  ELRS remote ── ELRS receiver ── CRSF (UART) ──▶  VILKAS-RX in ELRS mode (RX ≥ 5.40)
 ```
 
 ## Who does what

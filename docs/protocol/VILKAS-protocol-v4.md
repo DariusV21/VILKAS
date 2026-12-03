@@ -5,7 +5,7 @@ This document describes the radio link between VILKAS-TX (remote) and VILKAS-RX 
 | | |
 |---|---|
 | Protocol version | **4.3** (`BB_PROTO_MAJOR = 4`, `BB_PROTO_MINOR = 3`) |
-| Official firmware | TX and RX 4.x / 5.x all work with each other. Current: TX 5.36, RX 5.36 |
+| Official firmware | TX and RX 4.x / 5.x all work with each other. Current: TX 5.46, RX 5.41 |
 | Transport | ESP-NOW over 2.4 GHz Wi-Fi PHY, Wi-Fi STA mode, unencrypted, Wi-Fi power save off |
 | Channels | Odd Wi-Fi channels **1, 3, 5, 7, 9, 11, 13** are valid. The official remote offers the non-overlapping **1 / 5 / 9 / 13**. |
 | Byte order | Little-endian, all structs packed (no padding) |
